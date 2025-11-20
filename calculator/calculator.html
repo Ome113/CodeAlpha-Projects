@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Calculator</title>
+  <link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+
+  <div class="calculator">
+    <div class="display" id="display">0</div>
+
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">C</button>
+      <button class="delete" onclick="deleteLast()">DEL</button>
+      <button class="operator" onclick="appendOperator('/')">÷</button>
+      <button class="operator" onclick="appendOperator('*')">×</button>
+
+      <button onclick="appendNumber('7')">7</button>
+      <button onclick="appendNumber('8')">8</button>
+      <button onclick="appendNumber('9')">9</button>
+      <button class="operator" onclick="appendOperator('-')">−</button>
+
+      <button onclick="appendNumber('4')">4</button>
+      <button onclick="appendNumber('5')">5</button>
+      <button onclick="appendNumber('6')">6</button>
+      <button class="operator" onclick="appendOperator('+')">+</button>
+
+      <button onclick="appendNumber('1')">1</button>
+      <button onclick="appendNumber('2')">2</button>
+      <button onclick="appendNumber('3')">3</button>
+      <button class="equal" onclick="calculate()">=</button>
+
+      <button onclick="appendNumber('0')">0</button>
+      <button onclick="appendNumber('.')">.</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+    let expression = '';
+
+    // ===== Append Number =====
+    function appendNumber(number) {
+      if (display.innerText === '0' && number !== '.') {
+        expression = number;
+      } else {
+        expression += number;
+      }
+      display.innerText = expression;
+    }
+
+    // ===== Append Operator =====
+    function appendOperator(operator) {
+      if (expression === '') return;
+      const lastChar = expression.slice(-1);
+      if ('+-*/'.includes(lastChar)) return; // prevent double operator
+      expression += operator;
+      display.innerText = expression;
+    }
+
+    // ===== Clear Display =====
+    function clearDisplay() {
+      expression = '';
+      display.innerText = '0';
+    }
+
+    // ===== Delete Last Character =====
+    function deleteLast() {
+      expression = expression.slice(0, -1);
+      display.innerText = expression || '0';
+    }
+
+    // ===== Calculate Result =====
+    function calculate() {
+      try {
+        expression = eval(expression).toString();
+        display.innerText = expression;
+      } catch {
+        display.innerText = 'Error';
+        expression = '';
+      }
+    }
+
+    // ===== Keyboard Support (Bonus) =====
+    document.addEventListener('keydown', (e) => {
+      if ((e.key >= '0' && e.key <= '9') || e.key === '.') {
+        appendNumber(e.key);
+      } else if (['+', '-', '*', '/'].includes(e.key)) {
+        appendOperator(e.key);
+      } else if (e.key === 'Enter' || e.key === '=') {
+        calculate();
+      } else if (e.key === 'Backspace') {
+        deleteLast();
+      } else if (e.key.toLowerCase() === 'c') {
+        clearDisplay();
+      }
+    });
+  </script>
+
+</body>
+</html>

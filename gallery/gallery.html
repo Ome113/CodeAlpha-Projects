@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Responsive Image Gallery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>My Image Gallery</h1>
+
+  <!-- Filter Buttons -->
+  <div class="filter-buttons">
+    <button class="active" onclick="filterImages('all')">All</button>
+    <button onclick="filterImages('nature')">Sports</button>
+    <button onclick="filterImages('animals')">Casual</button>
+    <button onclick="filterImages('cities')">Drip</button>
+  </div>
+
+  <!-- Image Gallery -->
+  <div class="gallery">
+    <div class="gallery-item nature"><img src="pics/addidas.jpeg" alt="Nature"></div>
+    <div class="gallery-item nature"><img src="pics/Airmax.jpeg" alt="Nature"></div>
+    <div class="gallery-item animals"><img src="pics/backg.jpg" alt="Animals"></div>
+    <div class="gallery-item cities"><img src="pics/converse.jpeg" alt="City"></div>
+    <div class="gallery-item animals"><img src="pics/jordan.jpeg" alt="Animals"></div>
+    <div class="gallery-item nature"><img src="pics/yeezy.jpeg" alt="Nature"></div>
+    <div class="gallery-item cities"><img src="pics/puma.jpeg" alt="City"></div>
+    <div class="gallery-item animals"><img src="pics/backg.jpg" alt="Animals"></div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox">
+    <span class="close" onclick="closeLightbox()">&times;</span>
+    <div class="lightbox-controls">
+      <button onclick="prevImage()">&#10094;</button>
+      <img id="lightbox-img" src="" alt="">
+      <button onclick="nextImage()">&#10095;</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
